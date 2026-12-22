@@ -1,56 +1,74 @@
-# Sunset Circuit Kart Cup
+# Sunset Circuit — Kart Racer
 
-[![make.fun](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
-[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/Chi1111111/makefun-kart-racer-1223/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
-[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/Chi1111111/makefun-kart-racer-1223/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+A golden-hour kart race around a seaside island circuit. Three laps, seven
+rival racers, item boxes, banana peels and drift boosts — all in one
+self-contained HTML file with no external assets, fonts or libraries.
 
-An original top-down kart racer that runs from a single static file. Open
-`game/index.html` in any modern browser — no build step, no network, no
-external assets — and race three laps of the Sunset Circuit against five AI
-rivals.
+Open `game/index.html` in any desktop browser and press **START RACE**
+(or hit Enter). The game runs fully offline.
 
 ## How to play
 
-- **Keyboard:** `W`/`↑` accelerate, `S`/`↓` brake and reverse, `A` `D` or
-  `←` `→` steer, `Space`/`Shift` use item, `R` restart, `P` pause.
-- **Mouse / touch:** hold the left or right side of the track to steer that
-  way, hold the centre band to accelerate, and click the **ITEM** button to
-  fire your held item.
+You start at the back of an eight-kart grid. Finish three laps of the
+sunset circuit ahead of Mako, Yuna, Bruno, Pia, Kaito, Rosa and Finn.
+Your live position, lap, race time, speed and held item are shown on the
+HUD, and the mini-map in the lower-right corner tracks every racer.
 
-## Race features
+Rivals drive the racing line with individual skill and lane preferences,
+slow for hairpins, use their items, and rubber-band gently so the pack
+stays in reach — but a clean drift line still wins.
 
-- Staggered starting grid with a 3-2-1-GO countdown (throttle locked until GO).
-- Three laps, chequered finish line, live position (1st–6th), race timer,
-  lap counter and best-lap tracking.
-- Five AI drivers with distinct colours, lane preferences, corner braking
-  and mild rubber-banding.
-- Item boxes on the racing line: roll a **Turbo Boost** or a **Banana Peel**
-  to drop behind you. Peels spin out anyone who hits them.
-- Off-track grass slows you down; kart-to-kart contact nudges both drivers,
-  so clean lines matter.
-- Finish screen with full standings, your total time and best lap, plus
-  one-key (`R`) instant rematch.
+## Controls
 
-## How it works
+| Action | Keys |
+| --- | --- |
+| Accelerate | `W` or `↑` |
+| Brake / reverse | `S` or `↓` |
+| Steer | `A` / `D` or `←` / `→` |
+| Drift | hold `Shift` while steering |
+| Use item | `Space` or `E` |
+| Pause | `P` |
+| Restart race | `R` |
 
-The circuit is a closed Catmull-Rom spline sampled into 480 checkpoints.
-Progress, laps and positions all derive from each kart's nearest checkpoint,
-so standings stay honest after spins or infield shortcuts. Physics are
-arcade-first: strong acceleration, speed-sensitive steering and a top speed
-that makes boost timing on the two straights the key decision. Everything is
-drawn with canvas shapes in a warm sunset palette.
+On touch devices, on-screen buttons for steering, throttle, brake, drift
+and item use appear automatically.
 
-## Files
+## Features
 
-- `game/index.html` — the complete game.
-- `main.ts` — writes the entry dossier to `$MAKEFUN_OUTPUT_DIR/entry.txt`
-  (fallback: current directory) with read-back verification.
-- `vendor/makefun-game.ts` — official make.fun game kit helper, unchanged.
-- `screenshots/` — three 1280×800 captures: grid start, mid-race, finish.
-- `LICENSE` — MIT.
+- **Drift boost** — hold Shift through a corner to charge the drift meter;
+  release to fire the boost. Longer drifts charge a stronger boost, and
+  the smoke turns orange when the charge is ripe.
+- **Item boxes** — drive through the floating `?` boxes to pick up one of
+  four items: Turbo (instant boost), Banana (drop a peel that spins out
+  whoever hits it), Shield (blocks one hit), and Star (speed plus the
+  power to spin out rivals you touch).
+- **Boost pads** — three chevron pads on the straights launch you forward.
+- **Off-road slowdown** — grass and sand drag hard, so cutting corners
+  costs more than it saves; boosts still carry you across.
+- **Living scenery** — a gradient sunset sky and ocean, red-and-white
+  curbs, checkered start line, palm trees, beach umbrellas, rocks,
+  particles, boost flames and speed lines, all drawn with canvas paths.
+- **Full race flow** — title screen, 3-2-1-GO countdown, lap and
+  final-lap callouts, pause, and a finish panel with full standings and
+  your race time.
 
-## Run the dossier script
+## Tech
 
-```sh
-bun main.ts        # or: node main.ts
-```
+- `game/index.html` — the entire game: inline CSS and JavaScript, a
+  Catmull-Rom spline circuit, arcade kart physics with lateral grip and
+  drift states, spline-following AI, and canvas rendering.
+- `main.ts` — the make.fun packager. It copies `game/` and `screenshots/`
+  into the output directory (`$MAKEFUN_OUTPUT_DIR`, else `/output` when
+  writable, else `./output`) and writes a deterministic `dossier.json`
+  using the vendored `vendor/makefun-game.ts` library. Run it with
+  `node main.ts` (Node 22+); two runs produce byte-identical output.
+- `screenshots/` — renders of the grid start, mid-race action and finish.
+
+## Racing tips
+
+- Start drifting early on the two hairpins; releasing a full-charge drift
+  onto the following straight is worth more than a Turbo.
+- Save a Shield or Star for the final lap, when the pack is tightest and
+  banana peels litter the racing line.
+- If you spin out, hold the brake briefly to straighten up before
+  accelerating — flooring it while sideways just scrubs speed.
